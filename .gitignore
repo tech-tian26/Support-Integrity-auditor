@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Models
+models/*.pkl
+models/*.joblib
+
+# Generated Outputs
+outputs/*.csv
+outputs/*.json
+
+# Reports
+reports/*.csv
+reports/*.json
+reports/*.txt
+reports/*.png
+
+# Dataset
+data/*.csv
+
+# Jupyter
+.ipynb_checkpoints/
