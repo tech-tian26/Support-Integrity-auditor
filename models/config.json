@@ -1,0 +1,203 @@
+{
+  "app": {
+    "layout": "wide",
+    "page_icon": "SIA",
+    "page_title": "Support Integrity Auditor",
+    "sample_rows": 200
+  },
+  "features": {
+    "categorical_features": [
+      "resolution_time_bucket_encoded",
+      "customer_tier_encoded",
+      "ticket_type_encoded",
+      "ticket_channel_encoded"
+    ],
+    "embedding_batch_size": 64,
+    "embedding_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "numeric_features": [
+      "subject_length",
+      "description_length",
+      "word_count",
+      "character_count",
+      "average_word_length",
+      "capital_letter_ratio",
+      "exclamation_count",
+      "question_count",
+      "urgency_keyword_count",
+      "negative_sentiment_score",
+      "escalation_phrase_indicator",
+      "security_keyword_indicator",
+      "payment_keyword_indicator",
+      "outage_keyword_indicator",
+      "crash_keyword_indicator",
+      "login_failure_indicator",
+      "resolution_time_normalized"
+    ],
+    "tfidf_max_df": 0.95,
+    "tfidf_max_features": 8000,
+    "tfidf_min_df": 2,
+    "tfidf_ngram_range": [
+      1,
+      2
+    ]
+  },
+  "labels": {
+    "false_alarm_label": "False Alarm",
+    "hidden_crisis_label": "Hidden Crisis",
+    "matched_label": "Matched",
+    "mismatch_negative_label": 0,
+    "mismatch_positive_label": 1,
+    "priority_aliases": {
+      "blocker": "Critical",
+      "critical": "Critical",
+      "high": "High",
+      "low": "Low",
+      "major": "High",
+      "medium": "Medium",
+      "minor": "Low",
+      "moderate": "Medium",
+      "normal": "Medium",
+      "p0": "Critical",
+      "p1": "High",
+      "p2": "Medium",
+      "p3": "Low",
+      "p4": "Low",
+      "sev1": "Critical",
+      "sev2": "High",
+      "sev3": "Medium",
+      "sev4": "Low",
+      "trivial": "Low",
+      "urgent": "Critical"
+    },
+    "severity_order": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ]
+  },
+  "preprocessing": {
+    "categorical_na_value": "Unknown",
+    "duplicate_subset": [
+      "subject",
+      "description"
+    ],
+    "lemmatize": true,
+    "min_token_length": 2,
+    "numeric_na_strategy": "median",
+    "remove_stopwords": true,
+    "text_na_value": ""
+  },
+  "pseudo_labeling": {
+    "critical_keywords": [
+      "critical",
+      "security breach",
+      "data breach",
+      "data loss",
+      "system down",
+      "production down",
+      "service unavailable",
+      "outage",
+      "cannot access",
+      "cannot login",
+      "blocked account",
+      "blocked",
+      "crash",
+      "system crash",
+      "payment failed",
+      "payment failure",
+      "fraud",
+      "compromised",
+      "database corruption",
+      "sev1",
+      "p0"
+    ],
+    "high_keywords": [
+      "urgent",
+      "escalate",
+      "escalation",
+      "refund",
+      "failed",
+      "failure",
+      "timeout",
+      "major issue",
+      "broken",
+      "unable to",
+      "business impact",
+      "vip",
+      "enterprise",
+      "chargeback",
+      "checkout",
+      "sev2",
+      "p1"
+    ],
+    "high_threshold": 0.75,
+    "low_threshold": 0.25,
+    "medium_keywords": [
+      "delay",
+      "delayed",
+      "incorrect",
+      "error",
+      "issue",
+      "problem",
+      "question",
+      "help",
+      "slow",
+      "warning",
+      "refund status"
+    ],
+    "medium_threshold": 0.5,
+    "prototype_urgent_tickets": [
+      "Production outage means all customers cannot access the system.",
+      "Critical payment failure is blocking checkout for enterprise clients.",
+      "Security breach with possible customer data exposure.",
+      "Application crash caused data loss and urgent business impact.",
+      "Users cannot login and account operations are fully blocked.",
+      "Refund processing failed for many customers and requires escalation.",
+      "Database corruption is causing repeated transaction failures.",
+      "Service is unavailable after deployment and support queue is escalating."
+    ],
+    "resolution_weight": 0.2,
+    "rule_weight": 0.4,
+    "semantic_weight": 0.4
+  },
+  "seed": 42,
+  "text_columns": {
+    "assigned_priority": "priority",
+    "channel": "channel",
+    "customer_tier": "customer_tier",
+    "description": "description",
+    "resolution_time": "resolution_time_hours",
+    "subject": "subject",
+    "ticket_id": "ticket_id",
+    "ticket_type": "ticket_type"
+  },
+  "training": {
+    "decision_threshold": 0.5,
+    "local_explanation_sample_size": 10,
+    "n_splits": 5,
+    "optuna_timeout_seconds": null,
+    "optuna_trials": 25,
+    "shap_sample_size": 500,
+    "smote_k_neighbors": 5,
+    "test_size": 0.2
+  },
+  "xgboost_search": {
+    "colsample_bytree_max": 1.0,
+    "colsample_bytree_min": 0.65,
+    "learning_rate_max": 0.2,
+    "learning_rate_min": 0.01,
+    "max_depth_max": 8,
+    "max_depth_min": 3,
+    "min_child_weight_max": 10,
+    "min_child_weight_min": 1,
+    "n_estimators_max": 500,
+    "n_estimators_min": 150,
+    "reg_alpha_max": 2.0,
+    "reg_alpha_min": 0.0,
+    "reg_lambda_max": 5.0,
+    "reg_lambda_min": 0.5,
+    "subsample_max": 1.0,
+    "subsample_min": 0.65
+  }
+}
